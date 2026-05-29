@@ -1,0 +1,75 @@
+{
+    "covenants": [
+        {
+            "code": "LEV",
+            "name": "Net Leverage",
+            "formula": "(short_term_debt + current_portion_lt_debt + long_term_debt - cash_and_equivalents) / ttm_ebitda",
+            "operator": "<=",
+            "threshold": 4.5,
+            "cure_grace_quarters": 1,
+            "breach_penalty": {
+                "rating_notches": 1,
+                "spread_bps_add": 75,
+                "trigger_cross_default_probability": 0.20
+            }
+        },
+        {
+            "code": "ICR",
+            "name": "Interest Coverage",
+            "formula": "ttm_ebitda / ttm_interest_expense",
+            "operator": ">=",
+            "threshold": 2.5,
+            "cure_grace_quarters": 1,
+            "breach_penalty": {
+                "rating_notches": 1,
+                "spread_bps_add": 60,
+                "trigger_cross_default_probability": 0.12
+            }
+        },
+        {
+            "code": "LIQ",
+            "name": "Minimum Liquidity",
+            "formula": "cash_and_equivalents + undrawn_rcf",
+            "operator": ">=",
+            "threshold": 35.0,
+            "cure_grace_quarters": 0,
+            "breach_penalty": {
+                "rating_notches": 2,
+                "spread_bps_add": 150,
+                "trigger_cross_default_probability": 0.45
+            }
+        },
+        {
+            "code": "CR",
+            "name": "Current Ratio",
+            "formula": "current_assets / current_liabilities",
+            "operator": ">=",
+            "threshold": 1.1,
+            "cure_grace_quarters": 1,
+            "breach_penalty": {
+                "rating_notches": 1,
+                "spread_bps_add": 50,
+                "trigger_cross_default_probability": 0.10
+            }
+        }
+    ],
+    "rcf_facility": {
+        "size": 120.0,
+        "drawn_at_start": 35.0,
+        "margin_over_base_bps": 275,
+        "covenant_holiday_quarters_remaining": 1
+    },
+    "game_over_conditions": {
+        "cash_below_zero": true,
+        "altman_z_below": 1.10,
+        "merton_dd_below": 0.60,
+        "consecutive_covenant_breaches": 4,
+        "rating_at_or_below": "D"
+    },
+    "victory_conditions_quarter_12": {
+        "rating_at_or_above": "BB",
+        "leverage_at_or_below": 3.8,
+        "min_cash": 60.0,
+        "altman_z_above": 2.40
+    }
+}

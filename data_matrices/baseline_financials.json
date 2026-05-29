@@ -1,0 +1,88 @@
+{
+    "company": {
+        "name": "Albion Industrial PLC",
+        "ticker": "ALBN.L",
+        "domicile": "United Kingdom",
+        "sector": "Diversified Industrial Components",
+        "fiscal_currency": "GBP_million",
+        "starting_quarter_label": "Q1-Y1",
+        "narrative": "A mid-cap UK industrial components manufacturer with revenue exposure to EU, US and emerging-market OEM customers. Recently breached its leverage covenant once and is on Negative Outlook with two rating agencies. You are appointed Chief Restructuring Officer with a 12-quarter mandate to restore the balance sheet without triggering an insolvency event."
+    },
+    "opening_balance_sheet": {
+        "cash_and_equivalents": 78.0,
+        "accounts_receivable": 162.0,
+        "inventory": 211.0,
+        "prepaid_expenses": 14.0,
+        "ppe_net": 540.0,
+        "intangibles_and_goodwill": 180.0,
+        "deferred_tax_assets": 22.0,
+        "accounts_payable": 148.0,
+        "accrued_expenses": 41.0,
+        "short_term_debt": 95.0,
+        "current_portion_lt_debt": 60.0,
+        "long_term_debt": 410.0,
+        "pension_liability": 70.0,
+        "deferred_tax_liabilities": 18.0,
+        "share_capital": 120.0,
+        "retained_earnings": 245.0
+    },
+    "ttm_income_statement": {
+        "revenue": 820.0,
+        "cogs": 574.0,
+        "sga": 110.0,
+        "rd": 22.0,
+        "depreciation_amortization": 46.0,
+        "interest_expense": 31.0,
+        "other_income": 3.0,
+        "effective_tax_rate": 0.21
+    },
+    "quarterly_operating_assumptions": {
+        "base_revenue_growth_qoq": -0.012,
+        "base_gross_margin": 0.300,
+        "base_sga_to_revenue": 0.134,
+        "base_rd_to_revenue": 0.027,
+        "base_dso_days": 72,
+        "base_dio_days": 126,
+        "base_dpo_days": 88,
+        "base_capex_to_revenue": 0.058,
+        "base_da_to_revenue": 0.056,
+        "weighted_avg_cost_of_debt": 0.072,
+        "marginal_tax_rate": 0.21,
+        "credit_rating_at_start": "BB",
+        "credit_spread_at_start_bps": 360,
+        "shares_outstanding_m": 95.0
+    },
+    "rating_to_spread_bps": {
+        "AAA": 65,
+        "AA": 95,
+        "A": 145,
+        "BBB": 220,
+        "BB": 360,
+        "B": 560,
+        "CCC": 920,
+        "CC": 1450,
+        "D": 2400
+    },
+    "supply_chain_exposure": {
+        "tier1_suppliers": [
+            {"id": "S01", "country": "DE", "share_of_cogs": 0.18, "credit_quality": "A"},
+            {"id": "S02", "country": "IT", "share_of_cogs": 0.11, "credit_quality": "BBB"},
+            {"id": "S03", "country": "TR", "share_of_cogs": 0.09, "credit_quality": "BB"},
+            {"id": "S04", "country": "CN", "share_of_cogs": 0.22, "credit_quality": "BBB"},
+            {"id": "S05", "country": "UK", "share_of_cogs": 0.15, "credit_quality": "A"},
+            {"id": "S06", "country": "MX", "share_of_cogs": 0.08, "credit_quality": "BB"},
+            {"id": "S07", "country": "PL", "share_of_cogs": 0.07, "credit_quality": "BBB"},
+            {"id": "S08", "country": "IN", "share_of_cogs": 0.10, "credit_quality": "BBB"}
+        ],
+        "tier1_customers": [
+            {"id": "C01", "country": "DE", "share_of_revenue": 0.21, "credit_quality": "A"},
+            {"id": "C02", "country": "US", "share_of_revenue": 0.18, "credit_quality": "A"},
+            {"id": "C03", "country": "UK", "share_of_revenue": 0.16, "credit_quality": "BBB"},
+            {"id": "C04", "country": "FR", "share_of_revenue": 0.11, "credit_quality": "BBB"},
+            {"id": "C05", "country": "JP", "share_of_revenue": 0.09, "credit_quality": "AA"},
+            {"id": "C06", "country": "BR", "share_of_revenue": 0.08, "credit_quality": "BB"},
+            {"id": "C07", "country": "CN", "share_of_revenue": 0.12, "credit_quality": "BBB"},
+            {"id": "C08", "country": "IT", "share_of_revenue": 0.05, "credit_quality": "BB"}
+        ]
+    }
+}

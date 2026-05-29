@@ -1,0 +1,235 @@
+{
+    "schema_version": "1.0",
+    "description": "Bank of 20 macro and idiosyncratic shocks. Each quarter the engine samples 0-2 shocks based on prevailing macro_stress_index. Conditional probabilities re-weight when sovereign distress in linked countries elevates.",
+    "shocks": [
+        {
+            "id": "MS01",
+            "label": "Bank of England raises Bank Rate by 150bps in a single MPC meeting",
+            "category": "macro_rates",
+            "base_probability": 0.06,
+            "effects": {
+                "weighted_avg_cost_of_debt_delta": 0.018,
+                "consumer_demand_delta_revenue": -0.022,
+                "fx_gbp_usd_delta": 0.03
+            },
+            "tags": ["UK", "rates"]
+        },
+        {
+            "id": "MS02",
+            "label": "Major B2B client (C02 - US) defaults on accounts receivable",
+            "category": "credit_event",
+            "base_probability": 0.05,
+            "effects": {
+                "ar_writeoff_pct_of_total_ar": 0.18,
+                "revenue_growth_qoq_delta": -0.015,
+                "rating_notches": 1
+            },
+            "tags": ["customer_default", "US"]
+        },
+        {
+            "id": "MS03",
+            "label": "Tier-1 supplier in Turkey (S03) enters administration",
+            "category": "supply_chain",
+            "base_probability": 0.07,
+            "effects": {
+                "cogs_inflation_pct": 0.041,
+                "production_disruption_revenue_delta": -0.018,
+                "inventory_writedown_pct": 0.05
+            },
+            "tags": ["supplier_default", "TR", "contagion"]
+        },
+        {
+            "id": "MS04",
+            "label": "Sovereign downgrade: Italy from BBB to BB by S&P; eurozone risk premia widen",
+            "category": "sovereign",
+            "base_probability": 0.05,
+            "effects": {
+                "credit_spread_add_bps": 45,
+                "demand_eu_revenue_delta": -0.014,
+                "fx_eur_gbp_delta": -0.025
+            },
+            "tags": ["IT", "EU", "sovereign"]
+        },
+        {
+            "id": "MS05",
+            "label": "Energy price shock: industrial gas +60% over quarter",
+            "category": "commodity",
+            "base_probability": 0.08,
+            "effects": {
+                "cogs_inflation_pct": 0.028,
+                "sga_inflation_pct": 0.012
+            },
+            "tags": ["energy", "EU"]
+        },
+        {
+            "id": "MS06",
+            "label": "Cyber incident at ERP vendor halts invoicing for 11 days",
+            "category": "operational",
+            "base_probability": 0.04,
+            "effects": {
+                "dso_days_delta": 14,
+                "one_off_opex": 6.5,
+                "rating_outlook_negative": true
+            },
+            "tags": ["operational", "cyber"]
+        },
+        {
+            "id": "MS07",
+            "label": "GBP/USD rallies 7% in quarter on hawkish Fed pivot",
+            "category": "fx",
+            "base_probability": 0.07,
+            "effects": {
+                "revenue_growth_qoq_delta": -0.012,
+                "translation_loss": 4.0
+            },
+            "tags": ["fx", "USD"]
+        },
+        {
+            "id": "MS08",
+            "label": "Chinese export controls disrupt rare-earth inputs (S04)",
+            "category": "geopolitical",
+            "base_probability": 0.06,
+            "effects": {
+                "cogs_inflation_pct": 0.033,
+                "production_disruption_revenue_delta": -0.022,
+                "inventory_buildup_required": 18.0
+            },
+            "tags": ["CN", "geopolitical", "contagion"]
+        },
+        {
+            "id": "MS09",
+            "label": "Activist investor takes 5.4% stake demanding asset spin-off",
+            "category": "governance",
+            "base_probability": 0.04,
+            "effects": {
+                "advisor_fees_one_off": 5.5,
+                "equity_raise_haircut_increase": 0.04,
+                "management_distraction_revenue_delta": -0.006
+            },
+            "tags": ["activism"]
+        },
+        {
+            "id": "MS10",
+            "label": "Auto OEM customer (C01 - DE) cuts orders 18% on EV transition",
+            "category": "demand",
+            "base_probability": 0.09,
+            "effects": {
+                "revenue_growth_qoq_delta": -0.024,
+                "inventory_writedown_pct": 0.06
+            },
+            "tags": ["DE", "demand"]
+        },
+        {
+            "id": "MS11",
+            "label": "Surprise UK Budget: 8% windfall levy on industrial profits",
+            "category": "fiscal",
+            "base_probability": 0.05,
+            "effects": {
+                "effective_tax_rate_add": 0.06,
+                "rating_outlook_negative": true
+            },
+            "tags": ["UK", "policy"]
+        },
+        {
+            "id": "MS12",
+            "label": "Credit market repricing: high-yield index widens 180bps",
+            "category": "credit_markets",
+            "base_probability": 0.06,
+            "effects": {
+                "credit_spread_add_bps": 80,
+                "refi_window_closed_quarters": 2
+            },
+            "tags": ["credit"]
+        },
+        {
+            "id": "MS13",
+            "label": "Labour strike at UK manufacturing hub for 6 weeks",
+            "category": "labour",
+            "base_probability": 0.05,
+            "effects": {
+                "production_disruption_revenue_delta": -0.034,
+                "sga_inflation_pct": 0.018,
+                "one_off_opex": 4.0
+            },
+            "tags": ["UK", "labour"]
+        },
+        {
+            "id": "MS14",
+            "label": "Pension trustees demand £40m deficit recovery contribution",
+            "category": "pension",
+            "base_probability": 0.04,
+            "effects": {
+                "cash_outflow_one_off": 40.0,
+                "pension_liability_delta": -10.0
+            },
+            "tags": ["pension", "UK"]
+        },
+        {
+            "id": "MS15",
+            "label": "EU Carbon Border Adjustment tariff hits 12% of EU exports",
+            "category": "regulatory",
+            "base_probability": 0.05,
+            "effects": {
+                "cogs_inflation_pct": 0.014,
+                "demand_eu_revenue_delta": -0.009
+            },
+            "tags": ["EU", "carbon", "regulatory"]
+        },
+        {
+            "id": "MS16",
+            "label": "Positive: Win competitor contract — £55m annualised revenue",
+            "category": "positive",
+            "base_probability": 0.05,
+            "effects": {
+                "revenue_growth_qoq_delta": 0.038,
+                "capex_required_one_off": 8.0
+            },
+            "tags": ["positive", "demand"]
+        },
+        {
+            "id": "MS17",
+            "label": "Sovereign downgrade: Brazil to B; client C06 receivables impaired",
+            "category": "sovereign",
+            "base_probability": 0.04,
+            "effects": {
+                "ar_writeoff_pct_of_total_ar": 0.07,
+                "credit_spread_add_bps": 25
+            },
+            "tags": ["BR", "sovereign", "contagion"]
+        },
+        {
+            "id": "MS18",
+            "label": "ECB launches emergency LTRO; EU spreads compress",
+            "category": "policy_positive",
+            "base_probability": 0.05,
+            "effects": {
+                "credit_spread_add_bps": -55,
+                "fx_eur_gbp_delta": 0.012
+            },
+            "tags": ["EU", "policy", "positive"]
+        },
+        {
+            "id": "MS19",
+            "label": "Material misstatement found in prior-year inventory accounting",
+            "category": "accounting",
+            "base_probability": 0.03,
+            "effects": {
+                "inventory_writedown_pct": 0.11,
+                "rating_notches": 1,
+                "advisor_fees_one_off": 7.0
+            },
+            "tags": ["accounting", "governance"]
+        },
+        {
+            "id": "MS20",
+            "label": "Positive: HMRC R&D credit refund of £12m approved",
+            "category": "positive_one_off",
+            "base_probability": 0.05,
+            "effects": {
+                "cash_inflow_one_off": 12.0,
+                "effective_tax_rate_add": -0.015
+            },
+            "tags": ["UK", "positive"]
+        }
+    ]
+}

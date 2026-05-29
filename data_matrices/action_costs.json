@@ -1,0 +1,116 @@
+{
+    "description": "Asymmetric strategic action menu available to the CRO each quarter. Some actions cost cash, some signal distress (raising spread), some erode equity value but buy survival time.",
+    "actions": [
+        {
+            "code": "ACT_FACTOR_AR",
+            "label": "Factor accounts receivable (non-recourse)",
+            "category": "liquidity",
+            "parameter": {"name": "pct_of_ar_factored", "min": 0.0, "max": 0.8, "default": 0.0, "step": 0.05},
+            "mechanics": {
+                "cash_in_pct_of_factored": 0.94,
+                "ar_reduction_pct_of_factored": 1.0,
+                "sga_fee_pct_of_factored": 0.012,
+                "lender_signal_delta_bps_per_10pct": 8
+            }
+        },
+        {
+            "code": "ACT_INVENTORY_DRAW",
+            "label": "Aggressive inventory drawdown (target days reduction)",
+            "category": "working_capital",
+            "parameter": {"name": "dio_reduction_days", "min": 0, "max": 35, "default": 0, "step": 1},
+            "mechanics": {
+                "cash_release_per_day_gbp_m": 1.85,
+                "revenue_risk_pct_per_5_days": 0.004,
+                "writedown_risk_pct_per_10_days": 0.018
+            }
+        },
+        {
+            "code": "ACT_EXTEND_DPO",
+            "label": "Extend payables (negotiate longer payment terms)",
+            "category": "working_capital",
+            "parameter": {"name": "dpo_extension_days", "min": 0, "max": 25, "default": 0, "step": 1},
+            "mechanics": {
+                "cash_retain_per_day_gbp_m": 1.40,
+                "supplier_relationship_breakage_prob_per_10_days": 0.06,
+                "cogs_inflation_next_quarter_pct_per_day": 0.0008
+            }
+        },
+        {
+            "code": "ACT_SELL_ASSET",
+            "label": "Divest non-core fixed asset",
+            "category": "asset_sale",
+            "parameter": {"name": "ppe_pct_to_dispose", "min": 0.0, "max": 0.25, "default": 0.0, "step": 0.01},
+            "mechanics": {
+                "cash_in_pct_of_book_value": 0.78,
+                "revenue_loss_pct_per_5pct_ppe": 0.012,
+                "one_off_gain_loss_pct_book": -0.22
+            }
+        },
+        {
+            "code": "ACT_DEBT_RESTRUCTURE",
+            "label": "Refinance short-term debt into term loan (haircut/spread negotiation)",
+            "category": "capital_structure",
+            "parameter": {"name": "st_debt_pct_refinanced", "min": 0.0, "max": 1.0, "default": 0.0, "step": 0.05},
+            "mechanics": {
+                "spread_premium_bps_above_market": 110,
+                "advisory_fee_pct_of_refinanced": 0.022,
+                "covenant_holiday_quarters": 2
+            }
+        },
+        {
+            "code": "ACT_EQUITY_RAISE",
+            "label": "Rights issue (dilutive equity raise)",
+            "category": "capital_structure",
+            "parameter": {"name": "gross_proceeds_gbp_m", "min": 0.0, "max": 250.0, "default": 0.0, "step": 5.0},
+            "mechanics": {
+                "discount_to_market_pct_base": 0.18,
+                "discount_increase_per_50m_size": 0.04,
+                "underwriting_fee_pct": 0.035,
+                "rating_uplift_threshold_gbp_m": 75
+            }
+        },
+        {
+            "code": "ACT_OPEX_CUT",
+            "label": "Restructuring programme — headcount reduction",
+            "category": "cost",
+            "parameter": {"name": "annual_sga_reduction_pct", "min": 0.0, "max": 0.25, "default": 0.0, "step": 0.01},
+            "mechanics": {
+                "one_off_severance_cost_pct_of_savings": 0.85,
+                "revenue_risk_pct_per_10pct_cut": 0.012,
+                "savings_realisation_lag_quarters": 1
+            }
+        },
+        {
+            "code": "ACT_HEDGE_FX",
+            "label": "Layer on FX hedge (forwards) for the quarter",
+            "category": "hedging",
+            "parameter": {"name": "hedge_ratio", "min": 0.0, "max": 1.0, "default": 0.0, "step": 0.05},
+            "mechanics": {
+                "premium_cost_pct_of_revenue_hedged": 0.0035,
+                "fx_shock_dampener": 0.65
+            }
+        },
+        {
+            "code": "ACT_SUPPLIER_DIVERSIFY",
+            "label": "Onboard alternative suppliers in lower-risk jurisdictions",
+            "category": "supply_chain",
+            "parameter": {"name": "pct_supply_relocated", "min": 0.0, "max": 0.5, "default": 0.0, "step": 0.05},
+            "mechanics": {
+                "one_off_setup_cost_per_10pct": 4.5,
+                "cogs_uplift_pct_per_10pct": 0.006,
+                "contagion_dampener_per_10pct": 0.08
+            }
+        },
+        {
+            "code": "ACT_DRAW_RCF",
+            "label": "Draw on revolving credit facility",
+            "category": "liquidity",
+            "parameter": {"name": "drawn_amount_gbp_m", "min": 0.0, "max": 85.0, "default": 0.0, "step": 5.0},
+            "mechanics": {
+                "instant_cash_in": true,
+                "facility_margin_bps_above_base": 275,
+                "covenant_test_each_draw": true
+            }
+        }
+    ]
+}
