@@ -343,7 +343,7 @@ def main():
     with col_l2:
         st.plotly_chart(fig_risk_frontier(state), use_container_width=True)
     with col_r2:
-        st.plotly_chart(fig_three_statement(state), use_container_width=True)
+        st.plotly_chart(fig_three_statement(state), use_container_width=True, key="unique_statement_chart_1")
 
     render_quarter_report(state, st.session_state.report)
     st.markdown("---")
